@@ -31,6 +31,7 @@ import {
   SaveRounded,
   SearchRounded,
 } from '@mui/icons-material'
+import PageLoading from '../../components/PageLoading'
 import { useTranslation } from 'react-i18next'
 import {
   importProducts,
@@ -366,6 +367,8 @@ const ConfigProductsPage = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 1.5,
           mb: 3,
         }}
       >
@@ -450,9 +453,7 @@ const ConfigProductsPage = () => {
       </Stack>
 
       {loadingProducts ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}>
-          <CircularProgress />
-        </Box>
+        <PageLoading variant="rows" />
       ) : (
         <>
           <TableContainer component={Paper} variant="outlined">

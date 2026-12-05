@@ -65,8 +65,8 @@ const ShopifyInstallPage = () => {
 
   return (
     <Container maxWidth="sm">
-      <Box sx={{ mt: 8 }}>
-        <Paper elevation={3} sx={{ p: 4, textAlign: 'center' }}>
+      <Box sx={{ mt: { xs: 1, md: 6 } }}>
+        <Paper variant="outlined" sx={{ p: 4, textAlign: 'center' }}>
           {visibleStatus === 'loading' && (
             <>
               <CircularProgress sx={{ mb: 2 }} />

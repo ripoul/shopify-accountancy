@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 
 vi.mock('../../contexts/useAuth', () => ({
@@ -64,91 +64,80 @@ describe('StoreLayout', () => {
     expect(screen.getByText('page content')).toBeInTheDocument()
   })
 
-  it('shows Statistiques section in sidebar', () => {
+  it('shows the three section tabs', () => {
     renderLayout()
-    expect(screen.getByText('Statistiques')).toBeInTheDocument()
-  })
-
-  it('shows Config section in sidebar', () => {
-    renderLayout()
-    expect(screen.getByText('Config')).toBeInTheDocument()
-  })
-
-  it('Statistiques sub-items are visible by default', () => {
-    renderLayout()
-    expect(
-      screen.getByRole('link', { name: 'Trimestre actuel' }),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: 'Évolution par trimestre' }),
-    ).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Produits' })).toBeInTheDocument()
-  })
-
-  it('Statistiques sub-items link to correct store paths', () => {
-    renderLayout()
-    expect(
-      screen.getByRole('link', { name: 'Trimestre actuel' }),
-    ).toHaveAttribute('href', '/store/1/stats/current-quarter')
-    expect(
-      screen.getByRole('link', { name: 'Évolution par trimestre' }),
-    ).toHaveAttribute('href', '/store/1/stats/all-time')
-  })
-
-  it('Config sub-items are hidden by default', () => {
-    renderLayout()
-    expect(
-      screen.queryByRole('link', { name: 'Achat' }),
-    ).not.toBeInTheDocument()
-    expect(
-      screen.queryByRole('link', { name: 'Caisse' }),
-    ).not.toBeInTheDocument()
-  })
-
-  it('clicking Config expands its sub-items', () => {
-    renderLayout()
-    fireEvent.click(screen.getByText('Config'))
-    expect(screen.getByRole('link', { name: 'Achat' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Commandes' })).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: 'Transactions bancaires' }),
-    ).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Caisse' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Redevance' })).toBeInTheDocument()
-    expect(
-      screen.queryByRole('link', { name: 'Mouvements divers' }),
-    ).not.toBeInTheDocument()
-  })
-
-  it('Config sub-items link to correct store paths', () => {
-    renderLayout()
-    fireEvent.click(screen.getByText('Config'))
-    expect(screen.getByRole('link', { name: 'Achat' })).toHaveAttribute(
+    const nav = screen.getByRole('navigation', { name: 'Sections' })
+    expect(nav).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Statistiques' })).toHaveAttribute(
       'href',
-      '/store/1/config/purchases',
+      '/store/1/stats/current-quarter',
     )
-    expect(screen.getByRole('link', { name: 'Redevance' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Données' })).toHaveAttribute(
+      'href',
+      '/store/1/config/orders',
+    )
+    expect(screen.getByRole('link', { name: 'Fiscalité' })).toHaveAttribute(
       'href',
       '/store/1/config/royalties',
     )
   })
 
-  it('clicking Statistiques collapses its sub-items', async () => {
+  it('marks the current section tab', () => {
     renderLayout()
-    fireEvent.click(screen.getByText('Statistiques'))
-    await waitFor(() => {
-      expect(
-        screen.queryByRole('link', { name: 'Trimestre actuel' }),
-      ).not.toBeInTheDocument()
-    })
+    expect(screen.getByRole('link', { name: 'Statistiques' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
+    expect(screen.getByRole('link', { name: 'Données' })).not.toHaveAttribute(
+      'aria-current',
+    )
   })
 
-  it('clicking the menu icon toggles sidebar collapse', () => {
+  it('shows the statistics pages as sub-navigation', () => {
     renderLayout()
-    // Sidebar is open by default — sub-item labels visible
-    expect(screen.getByText('Statistiques')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /basculer le menu/i }))
-    // After collapse, section label text is no longer rendered
-    expect(screen.queryByText('Statistiques')).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Trimestre actuel' }),
+    ).toHaveAttribute('href', '/store/1/stats/current-quarter')
+    expect(
+      screen.getByRole('link', { name: 'Trimestre actuel' }),
+    ).toHaveAttribute('aria-current', 'page')
+    expect(
+      screen.getByRole('link', { name: 'Évolution par trimestre' }),
+    ).toHaveAttribute('href', '/store/1/stats/all-time')
+    expect(screen.getByRole('link', { name: 'Produits' })).toHaveAttribute(
+      'href',
+      '/store/1/stats/products',
+    )
+    expect(
+      screen.queryByRole('link', { name: 'Achat' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows the data pages when on a data route', () => {
+    renderLayout('/store/1/config/purchases')
+    expect(screen.getByRole('link', { name: 'Achat' })).toHaveAttribute(
+      'href',
+      '/store/1/config/purchases',
+    )
+    expect(screen.getByRole('link', { name: 'Commandes' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Transactions bancaires' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Caisse' })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'Trimestre actuel' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows the fiscal pages when on a fiscal route', () => {
+    renderLayout('/store/1/config/taxes')
+    expect(screen.getByRole('link', { name: 'Redevance' })).toHaveAttribute(
+      'href',
+      '/store/1/config/royalties',
+    )
+    expect(screen.getByRole('link', { name: 'Impôts' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
   })
 })

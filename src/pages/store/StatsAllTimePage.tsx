@@ -1,14 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import {
-  Alert,
-  Box,
-  Chip,
-  CircularProgress,
-  Stack,
-  Typography,
-} from '@mui/material'
+import { Alert, Box, Chip, Stack, Typography } from '@mui/material'
 import { LineChart } from '@mui/x-charts/LineChart'
+import PageLoading from '../../components/PageLoading'
 import { useTranslation } from 'react-i18next'
 import { getQuartersHistory, type QuarterHistoryItem } from '../../api/stores'
 import { useFormatters } from '../../i18n/useFormatters'
@@ -138,11 +132,7 @@ const StatsAllTimePage = () => {
   }, [id])
 
   if (loading) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}>
-        <CircularProgress />
-      </Box>
-    )
+    return <PageLoading variant="rows" />
   }
 
   if (error) {

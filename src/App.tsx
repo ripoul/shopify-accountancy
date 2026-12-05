@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { CssBaseline, ThemeProvider, createTheme } from '@mui/material'
+import { CssBaseline, ThemeProvider } from '@mui/material'
+import { makeTheme } from './theme'
 import { AuthProvider } from './contexts/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
@@ -20,11 +21,7 @@ import ConfigCaissePage from './pages/store/ConfigCaissePage'
 import ConfigRedevancePage from './pages/store/ConfigRedevancePage'
 import ConfigImpotsPage from './pages/store/ConfigImpotsPage'
 
-const theme = createTheme({
-  palette: {
-    primary: { main: '#5C6BC0' },
-  },
-})
+const theme = makeTheme('account')
 
 const App = () => (
   <ThemeProvider theme={theme}>

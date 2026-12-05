@@ -25,6 +25,7 @@ import {
   Typography,
 } from '@mui/material'
 import { EditRounded } from '@mui/icons-material'
+import PageLoading from '../../components/PageLoading'
 import { useTranslation } from 'react-i18next'
 import { listTaxes, updateTax } from '../../api/taxes'
 import { useFormatters } from '../../i18n/useFormatters'
@@ -236,9 +237,7 @@ const ConfigImpotsPage = () => {
       )}
 
       {loading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}>
-          <CircularProgress />
-        </Box>
+        <PageLoading variant="rows" />
       ) : (
         <>
           <TableContainer component={Paper} variant="outlined">

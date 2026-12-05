@@ -10,7 +10,6 @@ import {
   DialogContent,
   DialogTitle,
   Divider,
-  Grid,
   IconButton,
   InputAdornment,
   Paper,
@@ -23,6 +22,7 @@ import ArrowDownwardRounded from '@mui/icons-material/ArrowDownwardRounded'
 import ArrowUpwardRounded from '@mui/icons-material/ArrowUpwardRounded'
 import SaveRounded from '@mui/icons-material/SaveRounded'
 import SettingsRounded from '@mui/icons-material/SettingsRounded'
+import PageLoading from '../../components/PageLoading'
 import { useTranslation } from 'react-i18next'
 import {
   getCurrentQuarterStats,
@@ -32,6 +32,7 @@ import {
   type TreasuryStats,
 } from '../../api/stores'
 import { useFormatters } from '../../i18n/useFormatters'
+import { EASE_OUT, FONT_MONO } from '../../theme'
 
 const calcDiff = (
   current: string | number,
@@ -43,7 +44,65 @@ const calcDiff = (
   return ((cur - prev) / Math.abs(prev)) * 100
 }
 
+const ledgerCardSx = {
+  pt: 1.5,
+  pb: 1,
+  height: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 0.5,
+  border: 0,
+  borderTop: '2px solid',
+  borderColor: 'primary.main',
+  borderRadius: 0,
+  bgcolor: 'transparent',
+  '& .MuiTypography-body2:first-of-type': { color: 'primary.dark' },
+} as const
+
+const leadCardSx = {
+  p: 3,
+  height: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 0.75,
+  borderTop: '4px solid',
+  borderTopColor: 'primary.main',
+  borderRadius: 1,
+  transition: `border-color 160ms ${EASE_OUT}, transform 200ms ${EASE_OUT}`,
+  '&:hover': { transform: 'translateY(-2px)' },
+  '& .MuiTypography-body2:first-of-type': { color: 'primary.dark' },
+} as const
+
+const leadValueSx = {
+  fontFamily: FONT_MONO,
+  fontSize: { xs: '1.9rem', md: '2.25rem', xl: '2.6rem' },
+  overflowWrap: 'anywhere',
+  minWidth: 0,
+  fontWeight: 600,
+  letterSpacing: '-0.035em',
+  lineHeight: 1.1,
+  fontVariantNumeric: 'tabular-nums',
+} as const
+
+const figureValueSx = {
+  fontFamily: FONT_MONO,
+  fontSize: { xs: '1.5rem', md: '1.65rem' },
+  fontWeight: 600,
+  letterSpacing: '-0.03em',
+  lineHeight: 1.15,
+  fontVariantNumeric: 'tabular-nums',
+} as const
+
+const figureGridSx = {
+  display: 'grid',
+  gap: 2,
+  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))',
+  columnGap: 3,
+  rowGap: 3,
+} as const
+
 interface StatCardProps {
+  lead?: boolean
   label: string
   value: string
   diff: number | null
@@ -52,6 +111,7 @@ interface StatCardProps {
 }
 
 const StatCard = ({
+  lead = false,
   label,
   value,
   diff,
@@ -65,7 +125,7 @@ const StatCard = ({
   const trendColor = isUp
     ? 'success.main'
     : isDown
-      ? 'error.main'
+      ? 'text.primary'
       : 'text.secondary'
 
   return (
@@ -81,13 +141,11 @@ const StatCard = ({
         </>
       }
     >
-      <Paper elevation={2} sx={{ p: 3, height: '100%' }}>
-        <Typography variant="body2" color="text.secondary" gutterBottom>
+      <Paper variant="outlined" sx={lead ? leadCardSx : ledgerCardSx}>
+        <Typography variant="body2" color="text.secondary">
           {label}
         </Typography>
-        <Typography variant="h4" fontWeight={700} sx={{ my: 1 }}>
-          {value}
-        </Typography>
+        <Typography sx={lead ? leadValueSx : figureValueSx}>{value}</Typography>
         {diff !== null && (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
             {isUp && (
@@ -97,7 +155,7 @@ const StatCard = ({
             )}
             {isDown && (
               <ArrowDownwardRounded
-                sx={{ color: 'error.main', fontSize: 20 }}
+                sx={{ color: 'text.primary', fontSize: 20 }}
               />
             )}
             <Typography variant="body2" fontWeight={600} color={trendColor}>
@@ -116,13 +174,11 @@ interface TreasuryCardProps {
 }
 
 const TreasuryCard = ({ label, value }: TreasuryCardProps) => (
-  <Paper elevation={2} sx={{ p: 3, height: '100%' }}>
-    <Typography variant="body2" color="text.secondary" gutterBottom>
+  <Paper variant="outlined" sx={ledgerCardSx}>
+    <Typography variant="body2" color="text.secondary">
       {label}
     </Typography>
-    <Typography variant="h4" fontWeight={700} sx={{ my: 1 }}>
-      {value}
-    </Typography>
+    <Typography sx={figureValueSx}>{value}</Typography>
   </Paper>
 )
 
@@ -178,7 +234,10 @@ const InvestableAmountCard = ({
         </>
       }
     >
-      <Paper elevation={2} sx={{ p: 3, height: '100%', position: 'relative' }}>
+      <Paper
+        variant="outlined"
+        sx={{ ...leadCardSx, position: 'relative', pr: 6 }}
+      >
         <IconButton
           size="small"
           onClick={onEditReserve}
@@ -187,13 +246,11 @@ const InvestableAmountCard = ({
         >
           <SettingsRounded fontSize="small" />
         </IconButton>
-        <Typography variant="body2" color="text.secondary" gutterBottom>
+        <Typography variant="body2" color="text.secondary">
           {label}
         </Typography>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, my: 1 }}>
-          <Typography variant="h4" fontWeight={700}>
-            {value}
-          </Typography>
+          <Typography sx={leadValueSx}>{value}</Typography>
           {isNegative && (
             <Box
               component="span"
@@ -297,7 +354,7 @@ const ReserveDialog = ({
 const StatsCurrentQuarterPage = () => {
   const { id } = useParams<{ id: string }>()
   const { t } = useTranslation()
-  const { currency } = useFormatters()
+  const { currency, date } = useFormatters()
   const [data, setData] = useState<DashboardStats | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -352,11 +409,7 @@ const StatsCurrentQuarterPage = () => {
   }, [id, treasuryReloadKey])
 
   if (loading) {
-    return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}>
-        <CircularProgress />
-      </Box>
-    )
+    return <PageLoading variant="tiles" />
   }
 
   if (error || !data) {
@@ -365,6 +418,11 @@ const StatsCurrentQuarterPage = () => {
 
   const { current_quarter: cq, previous_quarter: pq } = data
 
+  const leadKeys = new Set([
+    t('statsQuarter.revenue'),
+    t('statsQuarter.profitAfterTax'),
+  ])
+
   const currencyStat = (
     label: string,
     current: string,
@@ -372,6 +430,7 @@ const StatsCurrentQuarterPage = () => {
   ): StatCardProps => ({
     label,
     value: currency(current, { maximumFractionDigits: 0 }),
+    lead: leadKeys.has(label),
     diff: calcDiff(current, previous),
     exactCurrent: currency(current, {
       minimumFractionDigits: 2,
@@ -426,7 +485,7 @@ const StatsCurrentQuarterPage = () => {
 
   return (
     <Box>
-      <Typography variant="h5" fontWeight={700} sx={{ mb: 3 }}>
+      <Typography variant="h5" component="h1" sx={{ mb: 3 }}>
         {t('statsQuarter.title')}
         <Typography
           component="span"
@@ -434,20 +493,34 @@ const StatsCurrentQuarterPage = () => {
           color="text.secondary"
           sx={{ ml: 2 }}
         >
-          {cq.period} · {cq.start_date} → {cq.end_date}
+          {cq.period} · {date(cq.start_date)} – {date(cq.end_date)}
         </Typography>
       </Typography>
-      <Grid container spacing={3}>
-        {cards.map((card) => (
-          <Grid key={card.label} size={{ xs: 12, sm: 6, md: 4 }}>
-            <StatCard {...card} />
-          </Grid>
-        ))}
-      </Grid>
+      <Box
+        sx={{
+          display: 'grid',
+          gap: 3,
+          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
+          mb: 4,
+        }}
+      >
+        {cards
+          .filter((c) => c.lead)
+          .map((card) => (
+            <StatCard key={card.label} {...card} />
+          ))}
+      </Box>
+      <Box sx={figureGridSx}>
+        {cards
+          .filter((c) => !c.lead)
+          .map((card) => (
+            <Box key={card.label}>
+              <StatCard {...card} />
+            </Box>
+          ))}
+      </Box>
 
-      <Divider sx={{ my: 4 }} />
-
-      <Typography variant="h6" fontWeight={700} sx={{ mb: 3 }}>
+      <Typography variant="h6" component="h2" sx={{ mt: 5, mb: 2 }}>
         {t('statsQuarter.treasuryTitle')}
       </Typography>
 
@@ -462,34 +535,43 @@ const StatsCurrentQuarterPage = () => {
       )}
 
       {treasuryLoading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-          <CircularProgress />
-        </Box>
+        <PageLoading variant="tiles" />
       ) : treasuryError || !treasury ? (
         <Alert severity="error">{t('statsQuarter.treasuryLoadError')}</Alert>
       ) : (
-        <Grid container spacing={3}>
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            columnGap: 3,
+            rowGap: 3,
+            gridTemplateColumns: {
+              xs: '1fr',
+              sm: 'repeat(2, 1fr)',
+              lg: '1fr 1fr 1.6fr',
+            },
+          }}
+        >
+          <Box>
             <TreasuryCard
               label={t('statsQuarter.bankAmount')}
               value={currency(treasury.bank_amount)}
             />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          </Box>
+          <Box>
             <TreasuryCard
               label={t('statsQuarter.cashAmount')}
               value={currency(treasury.cash_amount)}
             />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          </Box>
+          <Box>
             <InvestableAmountCard
               label={t('statsQuarter.investableAmount')}
               value={currency(treasury.investable_amount)}
               treasury={treasury}
               onEditReserve={() => setReserveDialogOpen(true)}
             />
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
       )}
 
       {reserveDialogOpen && treasury && (

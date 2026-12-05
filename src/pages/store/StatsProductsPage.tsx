@@ -4,7 +4,6 @@ import {
   Alert,
   Box,
   Chip,
-  CircularProgress,
   InputAdornment,
   Paper,
   Stack,
@@ -21,6 +20,7 @@ import {
   Typography,
 } from '@mui/material'
 import SearchRounded from '@mui/icons-material/SearchRounded'
+import PageLoading from '../../components/PageLoading'
 import { useTranslation } from 'react-i18next'
 import {
   getProductStats,
@@ -195,6 +195,8 @@ const StatsProductsPage = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 1.5,
           mb: 3,
           flexWrap: 'wrap',
           gap: 2,
@@ -253,11 +255,7 @@ const StatsProductsPage = () => {
         )}
       </Stack>
 
-      {loading && (
-        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}>
-          <CircularProgress />
-        </Box>
-      )}
+      {loading && <PageLoading variant="tiles" />}
 
       {!loading && error && (
         <Alert severity="error">{t('statsProducts.loadError')}</Alert>

@@ -27,7 +27,12 @@ const LanguageSwitcher = () => {
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={t('nav.selectLanguage')}
-        sx={{ fontSize: '1.1rem', minWidth: 'auto', px: 1 }}
+        sx={{
+          fontSize: '1.1rem',
+          minWidth: 'auto',
+          px: 1,
+          '&:hover': { bgcolor: 'rgba(255,255,255,0.16)' },
+        }}
       >
         {current?.flag}
       </Button>

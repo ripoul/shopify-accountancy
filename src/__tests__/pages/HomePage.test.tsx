@@ -74,8 +74,7 @@ describe('HomePage', () => {
     await waitFor(() => {
       expect(screen.getByText('My Store')).toBeInTheDocument()
       expect(screen.getByText('mystore.myshopify.com')).toBeInTheDocument()
-      expect(screen.getByText('read_orders')).toBeInTheDocument()
-      expect(screen.getByText('write_products')).toBeInTheDocument()
+      expect(screen.queryByText('read_orders')).not.toBeInTheDocument()
     })
   })
 

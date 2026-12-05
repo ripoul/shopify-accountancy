@@ -17,7 +17,10 @@ const fr_FR = {
     myStores: 'Mes boutiques',
     toggleMenu: 'Basculer le menu',
     statsSection: 'Statistiques',
-    configSection: 'Config',
+    configSection: 'Données',
+    fiscalSection: 'Fiscalité',
+    sections: 'Sections',
+    subPages: 'Pages de la section',
     statsCurrentQuarter: 'Trimestre actuel',
     statsAllTime: 'Évolution par trimestre',
     statsProducts: 'Produits',
@@ -118,7 +121,7 @@ const fr_FR = {
     colRate: 'Taux',
   },
   configProducts: {
-    title: 'Config — Produits',
+    title: 'Produits',
     importButton: 'Importer les produits',
     importing: 'Import en cours…',
     importSuccess: 'Import terminé avec succès.',
@@ -144,7 +147,7 @@ const fr_FR = {
     countOfTotal_other: '{{count}} produits sur {{total}}',
   },
   configPurchases: {
-    title: 'Config — Achat',
+    title: 'Achat',
     addButton: 'Ajouter un achat',
     editPurchase: "Modifier l'achat",
     loadError: 'Impossible de charger les achats.',
@@ -174,7 +177,7 @@ const fr_FR = {
     fieldClaimClosedAt: 'Réclamation clôturée le',
   },
   configBankTransactions: {
-    title: 'Config — Transactions bancaires',
+    title: 'Transactions bancaires',
     bankBalance: 'Solde bancaire : {{amount}}',
     addButton: 'Ajouter',
     loadError: 'Impossible de charger les transactions bancaires.',
@@ -213,7 +216,7 @@ const fr_FR = {
     countMore_other: '{{count}} transactions (faites défiler pour plus)',
   },
   configCash: {
-    title: 'Config — Caisse',
+    title: 'Caisse',
     cashBalance: 'Solde caisse : {{amount}}',
     addButton: 'Ajouter',
     loadError: 'Impossible de charger les transactions de caisse.',
@@ -246,7 +249,7 @@ const fr_FR = {
     countMore_other: '{{count}} transactions (faites défiler pour plus)',
   },
   configRoyalties: {
-    title: 'Config — Redevance',
+    title: 'Redevance',
     subtitle:
       'Le taux est appliqué automatiquement sur le CA encaissé par trimestre.',
     rateSectionTitle: 'Taux de redevance',
@@ -275,7 +278,7 @@ const fr_FR = {
     countMore_other: '{{count}} trimestres (faites défiler pour plus)',
   },
   configTaxes: {
-    title: 'Config — Impôts',
+    title: 'Impôts',
     subtitle:
       'Les montants sont calculés automatiquement (13,4% du CA encaissé par trimestre).',
     loadError: 'Impossible de charger les impôts.',
@@ -298,7 +301,7 @@ const fr_FR = {
     countMore_other: '{{count}} trimestres (faites défiler pour plus)',
   },
   configOrders: {
-    title: 'Config — Commandes',
+    title: 'Commandes',
     importButton: 'Importer les commandes',
     importing: 'Import en cours…',
     importSuccess: 'Import terminé avec succès.',

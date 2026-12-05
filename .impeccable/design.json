@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T14:25:55.212225Z",
+  "title": "Design System: Shopify Accountancy",
+  "extensions": {
+    "colorMeta": {
+      "stats-teal": {
+        "role": "primary",
+        "displayName": "Stats Teal",
+        "canonical": "#0F6F6A",
+        "tonalRamp": [
+          "#062F2D",
+          "#0B5753",
+          "#0F6F6A",
+          "#3F918C",
+          "#74B2AE",
+          "#A6CFCC",
+          "#CFE5E3",
+          "#E4F1F0"
+        ]
+      },
+      "data-amber": {
+        "role": "primary",
+        "displayName": "Saisie Amber",
+        "canonical": "#E8A317",
+        "tonalRamp": [
+          "#3F2B00",
+          "#6B4A00",
+          "#8A5F00",
+          "#E8A317",
+          "#EFBB52",
+          "#F5D38D",
+          "#F9E5B8",
+          "#FDF3DC"
+        ]
+      },
+      "fiscal-ultramarine": {
+        "role": "primary",
+        "displayName": "Fiscal Ultramarine",
+        "canonical": "#3B3FD6",
+        "tonalRamp": [
+          "#14165E",
+          "#2D31AE",
+          "#3B3FD6",
+          "#6669E0",
+          "#9092E9",
+          "#B9BAF1",
+          "#D6D7F7",
+          "#E9E9FB"
+        ]
+      },
+      "account-violet": {
+        "role": "primary",
+        "displayName": "Account Violet",
+        "canonical": "#6A3CC8",
+        "tonalRamp": [
+          "#2B1659",
+          "#522EA3",
+          "#6A3CC8",
+          "#8964D4",
+          "#A890E0",
+          "#C6B7EB",
+          "#DDD3F3",
+          "#EEE8FA"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14181F",
+        "tonalRamp": [
+          "#14181F",
+          "#2A303A",
+          "#4F5967",
+          "#76808D",
+          "#9CA4AE",
+          "#C3CAD2",
+          "#DCE1E6",
+          "#F6F8F9"
+        ]
+      },
+      "errata": {
+        "role": "semantic",
+        "displayName": "Errata",
+        "canonical": "#C93A1F",
+        "tonalRamp": [
+          "#4F1308",
+          "#8A2410",
+          "#C93A1F",
+          "#D8654E",
+          "#E48F7E",
+          "#EEB6AB",
+          "#F6D8D2",
+          "#FBEDEA"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and dialog headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text and table cells."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rail and sub-page tabs."
+      },
+      "figure-lead": {
+        "displayName": "Figure Lead",
+        "purpose": "Opening key figures, Geist Mono tabular."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Secondary figures, Geist Mono tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "leaf",
+        "value": "0 18px 40px -20px rgba(0,0,0,0.5)",
+        "purpose": "Under the white leaf."
+      },
+      {
+        "name": "raised-paper",
+        "value": "0 10px 30px -12px rgba(20,24,31,0.25)",
+        "purpose": "Elevation 3 papers."
+      },
+      {
+        "name": "menu",
+        "value": "0 16px 40px -16px rgba(20,24,31,0.35)",
+        "purpose": "Menus."
+      },
+      {
+        "name": "dialog",
+        "value": "0 24px 60px -20px rgba(20,24,31,0.45)",
+        "purpose": "Dialogs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions; exponential ease-out."
+      },
+      {
+        "name": "leaf-swing",
+        "value": "420ms; rotateY(-7deg) translateX(-22px) to none",
+        "purpose": "Section change on desktop (hinge)."
+      },
+      {
+        "name": "leaf-rise",
+        "value": "420ms; translateY(24px) to none",
+        "purpose": "Section change below 900px."
+      },
+      {
+        "name": "frame-flood",
+        "value": "320ms background-color",
+        "purpose": "Frame hue cross-fade."
+      },
+      {
+        "name": "page-fade",
+        "value": "180ms opacity",
+        "purpose": "Sub-page change."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail-to-bottom-bar",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Contained action in the current section hue.",
+      "html": "<button class=\"ds-btn\">Enregistrer</button>",
+      "css": ".ds-btn{font-family:'Geist Variable',system-ui,sans-serif;background:#0F6F6A;color:#fff;border:0;border-radius:6px;padding:8px 16px;font-weight:600;font-size:.9rem;cursor:pointer;transition:background-color 150ms cubic-bezier(.16,1,.3,1),transform 150ms cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#0B5753}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #0F6F6A;outline-offset:2px}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Secondary action: hairline border, ink text.",
+      "html": "<button class=\"ds-btn-o\">Annuler</button>",
+      "css": ".ds-btn-o{font-family:'Geist Variable',system-ui,sans-serif;background:#fff;color:#14181F;border:1px solid #DCE1E6;border-radius:6px;padding:8px 16px;font-weight:600;font-size:.9rem;cursor:pointer;transition:background-color 150ms cubic-bezier(.16,1,.3,1)}.ds-btn-o:hover{background:#E4F1F0}.ds-btn-o:focus-visible{outline:2px solid #0F6F6A;outline-offset:2px}"
+    },
+    {
+      "name": "Section Rail",
+      "kind": "nav",
+      "refersTo": "section-tab-active",
+      "description": "Stepped tab rail: idle tabs in their own hue, active tab white and merged into the leaf.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-t ds-a\" href=\"#\">Stats</a><a class=\"ds-t ds-d\" href=\"#\">Saisie</a><a class=\"ds-t ds-f\" href=\"#\">Fiscal</a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:6px;width:132px;background:#0F6F6A;padding:16px 0 16px 8px}.ds-t{font-family:'Geist Variable',system-ui,sans-serif;display:flex;align-items:center;padding:0 8px 0 28px;border-radius:0 10px 10px 0;font-weight:650;font-size:.9rem;text-decoration:none;margin-left:-2px;transition:transform 220ms cubic-bezier(.16,1,.3,1)}.ds-a{background:#fff;color:#0B5753;min-height:94px;margin-left:-8px;padding-left:36px}.ds-d{background:#E8A317;color:#1B1403;min-height:122px}.ds-f{background:#3B3FD6;color:#fff;min-height:80px}.ds-d:hover,.ds-f:hover{transform:translateX(6px)}"
+    },
+    {
+      "name": "Sub-page Tabs",
+      "kind": "nav",
+      "refersTo": "subpage-tab-hover",
+      "description": "Underline nav at the top of the leaf.",
+      "html": "<nav class=\"ds-sub\"><a class=\"ds-s ds-on\" href=\"#\">Trimestre</a><a class=\"ds-s\" href=\"#\">Historique</a><a class=\"ds-s\" href=\"#\">Produits</a></nav>",
+      "css": ".ds-sub{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid #DCE1E6;background:#fff}.ds-s{font-family:'Geist Variable',system-ui,sans-serif;padding:10px 12px;font-size:.9rem;font-weight:500;color:#4F5967;text-decoration:none;border-radius:6px 6px 0 0;box-shadow:inset 0 -3px 0 transparent;transition:color 150ms,background-color 150ms,box-shadow 200ms}.ds-s:hover{background:#E4F1F0;color:#0B5753}.ds-on{color:#0B5753;font-weight:650;box-shadow:inset 0 -3px 0 #0F6F6A}"
+    },
+    {
+      "name": "Lead Figure Card",
+      "kind": "card",
+      "refersTo": "lead-figure-card",
+      "description": "Opening key figure: 4px hue top rule, mono value.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-l\">Chiffre d'affaires</div><div class=\"ds-v\">12 480,00 €</div><div class=\"ds-dl\">+8,2 %</div></div>",
+      "css": ".ds-card{font-family:'Geist Variable',system-ui,sans-serif;background:#fff;border:1px solid #DCE1E6;border-top:4px solid #0F6F6A;border-radius:6px;padding:24px;width:260px;transition:transform 200ms cubic-bezier(.16,1,.3,1)}.ds-card:hover{transform:translateY(-2px)}.ds-l{font-size:.875rem;color:#0B5753}.ds-v{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:2.1rem;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#14181F;margin:6px 0}.ds-dl{font-size:.875rem;font-weight:600;color:#0A7A46}"
+    },
+    {
+      "name": "Ledger Card",
+      "kind": "card",
+      "refersTo": "lead-figure-card",
+      "description": "Secondary figure: transparent, 2px hue top rule.",
+      "html": "<div class=\"ds-led\"><div class=\"ds-ll\">Trésorerie</div><div class=\"ds-lv\">4 210,50 €</div></div>",
+      "css": ".ds-led{font-family:'Geist Variable',system-ui,sans-serif;border-top:2px solid #0F6F6A;padding:12px 0 8px;width:220px}.ds-ll{font-size:.875rem;color:#0B5753}.ds-lv{font-family:'Geist Mono Variable',ui-monospace,monospace;font-size:1.5rem;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#14181F}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, 6px corners, field-stroke outline, hue focus.",
+      "html": "<input class=\"ds-in\" value=\"250,00\">",
+      "css": ".ds-in{font-family:'Geist Variable',system-ui,sans-serif;background:#fff;color:#14181F;border:1px solid #C3CAD2;border-radius:6px;padding:10px 12px;font-size:.875rem;font-variant-numeric:tabular-nums}.ds-in:focus-visible{outline:2px solid #0F6F6A;outline-offset:2px;border-color:#0F6F6A}"
+    },
+    {
+      "name": "Table",
+      "kind": "custom",
+      "refersTo": "table-head",
+      "description": "Ledger table: washed uppercase head, hairline rules, soft-tint hover.",
+      "html": "<table class=\"ds-tb\"><thead><tr><th>Date</th><th>Montant</th></tr></thead><tbody><tr><td>12/03</td><td>120,00 €</td></tr><tr><td>14/03</td><td>86,40 €</td></tr></tbody></table>",
+      "css": ".ds-tb{font-family:'Geist Variable',system-ui,sans-serif;border-collapse:collapse;width:320px;font-size:.875rem;color:#14181F}.ds-tb th{background:#F6F8F9;color:#4F5967;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:1px solid #DCE1E6}.ds-tb td{padding:10px 12px;border-bottom:1px solid #DCE1E6;font-variant-numeric:tabular-nums}.ds-tb tbody tr{transition:background-color 120ms cubic-bezier(.16,1,.3,1)}.ds-tb tbody tr:hover{background:#E4F1F0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Acetate Tab Board",
+    "overview": "The app is an open manual whose section divider boards carry the colour. Each section owns one full-strength hue that floods the frame (header bar, page background, rail tabs), and the work sits on a white leaf laid over it. The merchant learns which section they are in by colour before reading a word: teal for Stats, amber for Saisie (data entry), ultramarine for Fiscal, violet for account, store list and login.\n\nDensity is that of a ledger, not a dashboard: a white leaf, hairline rules, tabular figures in Geist Mono, restrained 6px corners. Colour is spent on the frame and the rail, so the leaf stays quiet and numbers read first. Depth is one soft cast shadow under the leaf.\n\nMotion is physical and short: on a section change the leaf hinges in from the left while the frame background cross-fades; below 900px the leaf rises instead. Reduced-motion collapses every duration.",
+    "keyCharacteristics": [
+      "One hue per section, at full strength, flooding the frame; the leaf stays white.",
+      "Stepped vertical tab rail on the leaf's right edge, tab height proportional to page count; bottom tab bar below 900px.",
+      "Geist for everything, Geist Mono with tabular figures for money and counts.",
+      "Flat leaf with hairline borders; one soft shadow under the leaf, heavier only on menus and dialogs.",
+      "Errata vermilion reserved for errors and negative states."
+    ],
+    "rules": [
+      {
+        "name": "The Hue Floods the Frame Rule",
+        "body": "The section hue appears at full strength on the frame and rail, and as thin accents (2-4px rules, underlines, focus ring) on the leaf. It never fills large areas of the leaf.",
+        "section": "colors"
+      },
+      {
+        "name": "The Deep-For-Text Rule",
+        "body": "Text coloured by a section uses its deep shade on white; the full hue is only for fills that carry its onHue text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Errata Is Errors Rule",
+        "body": "Vermilion means something is wrong. A decrease in a figure is ink, not red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every table cell, number input and key figure uses tabular numerals so columns align across all three locales.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Leaf Rule",
+        "body": "Nothing inside the leaf casts a shadow at rest. Depth inside is hairline, a top rule, or a tint.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft Shadow Rule",
+        "body": "Shadows are wide, low-opacity and negatively spread; never hard-offset, never crisp.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each section its own hue and flood the frame and rail with it.",
+      "Do set money and counts in Geist Mono at weight 600 with tabular figures.",
+      "Do use the deep shade for section-coloured text on white and the onHue colour on hue fills (dark ink on amber, white elsewhere).",
+      "Do keep the leaf flat with 1px hairline #DCE1E6 separations and a 6px control radius.",
+      "Do keep motion under 450ms on cubic-bezier(0.16, 1, 0.3, 1) and honour reduced motion.",
+      "Do keep tab height proportional to the page count of its section."
+    ],
+    "donts": [
+      "Don't revert to a grey sidebar with white cards; colour belongs to the frame.",
+      "Don't use gradients or hard-offset shadows; depth is one soft shadow under the leaf.",
+      "Don't use the full amber as text on white; it fails contrast.",
+      "Don't use errata red for decreases or decoration; it is for errors.",
+      "Don't introduce a second text face or add a fifth section hue without a new section."
+    ]
+  }
+}

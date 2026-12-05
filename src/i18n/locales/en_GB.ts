@@ -19,7 +19,10 @@ export default {
     myStores: 'My stores',
     toggleMenu: 'Toggle menu',
     statsSection: 'Statistics',
-    configSection: 'Config',
+    configSection: 'Data',
+    fiscalSection: 'Tax & fees',
+    sections: 'Sections',
+    subPages: 'Section pages',
     statsCurrentQuarter: 'Current quarter',
     statsAllTime: 'Quarterly trend',
     statsProducts: 'Products',
@@ -120,7 +123,7 @@ export default {
     colRate: 'Rate',
   },
   configProducts: {
-    title: 'Config — Products',
+    title: 'Products',
     importButton: 'Import products',
     importing: 'Importing…',
     importSuccess: 'Import completed successfully.',
@@ -146,7 +149,7 @@ export default {
     countOfTotal_other: '{{count}} products of {{total}}',
   },
   configPurchases: {
-    title: 'Config — Purchases',
+    title: 'Purchases',
     addButton: 'Add a purchase',
     editPurchase: 'Edit purchase',
     loadError: 'Unable to load purchases.',
@@ -176,7 +179,7 @@ export default {
     fieldClaimClosedAt: 'Claim closed on',
   },
   configBankTransactions: {
-    title: 'Config — Bank Transactions',
+    title: 'Bank Transactions',
     bankBalance: 'Bank balance: {{amount}}',
     addButton: 'Add',
     loadError: 'Unable to load bank transactions.',
@@ -215,7 +218,7 @@ export default {
     countMore_other: '{{count}} transactions (scroll for more)',
   },
   configCash: {
-    title: 'Config — Cash',
+    title: 'Cash',
     cashBalance: 'Cash balance: {{amount}}',
     addButton: 'Add',
     loadError: 'Unable to load cash transactions.',
@@ -248,7 +251,7 @@ export default {
     countMore_other: '{{count}} transactions (scroll for more)',
   },
   configRoyalties: {
-    title: 'Config — Royalties',
+    title: 'Royalties',
     subtitle:
       'The rate is applied automatically to revenue collected per quarter.',
     rateSectionTitle: 'Royalty rate',
@@ -277,7 +280,7 @@ export default {
     countMore_other: '{{count}} quarters (scroll for more)',
   },
   configTaxes: {
-    title: 'Config — Taxes',
+    title: 'Taxes',
     subtitle:
       'Amounts are calculated automatically (13.4% of revenue collected per quarter).',
     loadError: 'Unable to load taxes.',
@@ -300,7 +303,7 @@ export default {
     countMore_other: '{{count}} quarters (scroll for more)',
   },
   configOrders: {
-    title: 'Config — Orders',
+    title: 'Orders',
     importButton: 'Import orders',
     importing: 'Importing…',
     importSuccess: 'Import completed successfully.',

@@ -8,7 +8,6 @@ import {
   TextField,
   Typography,
   Alert,
-  Paper,
 } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { register } from '../api/auth'
@@ -58,17 +57,17 @@ const RegisterPage = () => {
   }
 
   return (
-    <Container maxWidth="sm">
+    <Container maxWidth="xs" disableGutters>
       <Box
         sx={{
-          mt: 8,
+          mt: { xs: 1, md: 6 },
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
         }}
       >
-        <Paper elevation={3} sx={{ p: 4, width: '100%' }}>
-          <Typography variant="h5" component="h1" gutterBottom fontWeight={600}>
+        <Box sx={{ width: '100%' }}>
+          <Typography variant="h5" component="h1" gutterBottom>
             {t('auth.registerTitle')}
           </Typography>
 
@@ -137,7 +136,7 @@ const RegisterPage = () => {
               {t('auth.login')}
             </Link>
           </Typography>
-        </Paper>
+        </Box>
       </Box>
     </Container>
   )

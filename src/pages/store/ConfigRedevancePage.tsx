@@ -26,6 +26,7 @@ import {
   Typography,
 } from '@mui/material'
 import { EditRounded, SaveRounded } from '@mui/icons-material'
+import PageLoading from '../../components/PageLoading'
 import { useTranslation } from 'react-i18next'
 import { listRoyalties, updateRoyalty } from '../../api/royalties'
 import { getStore, updateStore } from '../../api/stores'
@@ -353,9 +354,7 @@ const ConfigRedevancePage = () => {
       )}
 
       {loading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}>
-          <CircularProgress />
-        </Box>
+        <PageLoading variant="rows" />
       ) : (
         <>
           <TableContainer component={Paper} variant="outlined">

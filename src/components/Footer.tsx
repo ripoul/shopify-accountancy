@@ -1,17 +1,22 @@
 import { Box, Link, Typography } from '@mui/material'
 
-const Footer = () => (
+interface FooterProps {
+  /** Use light text when the footer sits on a coloured frame. */
+  onFrame?: boolean
+}
+
+const Footer = ({ onFrame = false }: FooterProps) => (
   <Box
     component="footer"
     sx={{
       py: 2,
       textAlign: 'center',
-      borderTop: '1px solid',
-      borderColor: 'divider',
       mt: 'auto',
+      color: onFrame ? 'inherit' : 'text.secondary',
+      opacity: onFrame ? 0.85 : 1,
     }}
   >
-    <Typography variant="body2" color="text.secondary">
+    <Typography variant="body2" color="inherit">
       {'© 2026 '}
       <Link
         href="https://github.com/ripoul"

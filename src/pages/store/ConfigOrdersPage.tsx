@@ -44,6 +44,7 @@ import { enUS, frFR } from '@mui/x-date-pickers/locales'
 import dayjs, { type Dayjs } from 'dayjs'
 import 'dayjs/locale/fr'
 import 'dayjs/locale/en-gb'
+import PageLoading from '../../components/PageLoading'
 import { useTranslation } from 'react-i18next'
 import {
   listOrders,
@@ -1249,6 +1250,8 @@ const ConfigOrdersPage = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 1.5,
           mb: 3,
         }}
       >
@@ -1278,14 +1281,22 @@ const ConfigOrdersPage = () => {
           direction="row"
           spacing={2}
           alignItems="center"
-          sx={{ flexWrap: 'wrap', rowGap: 2 }}
+          sx={{
+            flexWrap: 'wrap',
+            rowGap: 2,
+            columnGap: 2,
+            '& > :not(style)': { ml: '0 !important' },
+          }}
         >
           <TextField
             size="small"
             placeholder={t('configOrders.searchPlaceholder')}
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
-            sx={{ minWidth: 240 }}
+            sx={{
+              minWidth: { xs: '100%', sm: 240 },
+              flex: { xs: 1, sm: 'none' },
+            }}
             slotProps={{
               input: {
                 startAdornment: (
@@ -1394,9 +1405,7 @@ const ConfigOrdersPage = () => {
       )}
 
       {loading ? (
-        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 6 }}>
-          <CircularProgress />
-        </Box>
+        <PageLoading variant="rows" />
       ) : (
         <>
           <TableContainer component={Paper} variant="outlined">
